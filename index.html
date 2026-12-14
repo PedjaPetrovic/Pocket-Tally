@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2540">
+  <meta name="description" content="A simple, offline-friendly tally counter for your phone.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+  <title>Pocket Tally</title>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand-mark" aria-hidden="true">+</div>
+      <div>
+        <p class="eyebrow">YOUR EVERYDAY COUNTER</p>
+        <h1>Pocket Tally</h1>
+      </div>
+    </header>
+
+    <section class="counter-card" aria-labelledby="counter-heading">
+      <div class="card-top">
+        <h2 id="counter-heading">Current count</h2>
+        <span class="tiny-dot" aria-hidden="true"></span>
+      </div>
+
+      <output id="count" class="count" aria-live="polite" aria-atomic="true">0</output>
+      <p class="count-caption">Tap + to count an item</p>
+
+      <div class="controls">
+        <button class="button button-minus" id="decrease" type="button" aria-label="Decrease count by one">−</button>
+        <button class="button button-plus" id="increase" type="button" aria-label="Increase count by one">
+          <span class="plus-icon" aria-hidden="true">+</span>
+          <span>Count +1</span>
+        </button>
+      </div>
+
+      <button id="reset" class="reset-button" type="button">
+        <span aria-hidden="true">↺</span> Reset counter
+      </button>
+    </section>
+
+    <div class="footer">
+      <p><span class="status-dot" aria-hidden="true"></span><span id="connection-status">Checking connection…</span></p>
+      <p>Your count is saved on this device.</p>
+    </div>
+  </main>
+</body>
+</html>
